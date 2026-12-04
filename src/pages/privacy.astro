@@ -1,0 +1,176 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../config';
+
+const lastUpdated = 'December 5, 2026';
+---
+
+<Base
+  title="Privacy Policy"
+  description="How VibeStudio handles your data: a local-first mobile IDE that does not collect, store or sell your personal data, source code or project files."
+>
+  <article class="section">
+    <div class="container prose">
+      <header class="prose-head">
+        <span class="badge badge-muted">Legal</span>
+        <h1>Privacy Policy for VibeStudio</h1>
+        <p class="muted"><strong>Last updated:</strong> {lastUpdated}</p>
+      </header>
+
+      <p>
+        {site.author.name} / [Nazwa Twojej firmy z KRS/REGON] ("we", "our", or "us") operates the
+        <strong>VibeStudio</strong> mobile application (the "App") and the website
+        <a href={site.url}><code>{site.url}</code></a>. This Privacy Policy explains how information is handled when
+        you use our App.
+      </p>
+
+      <h2 id="summary">1. Summary of Our Privacy Approach</h2>
+      <p>
+        VibeStudio is designed as a local-first mobile Integrated Development Environment (IDE). We do not collect,
+        store, or sell your personal data, source code, or project files on our own servers.
+      </p>
+
+      <h2 id="local-environment">2. Local Environment &amp; File Storage</h2>
+      <ul>
+        <li>
+          <strong>Isolated Sandbox:</strong> During onboarding, the App downloads a base Linux (Debian) root
+          filesystem (<code>rootfs</code>) into the App’s private internal storage (<code>filesDir</code>) and
+          executes it locally on your device using <code>proot</code>.
+        </li>
+        <li>
+          <strong>No Broad Storage Access:</strong> VibeStudio does not request access to your device's shared
+          storage (<code>/sdcard</code>, <code>/Downloads</code>, photos, or media files).
+        </li>
+        <li>
+          <strong>File Sharing:</strong> Files are imported into or exported from the App exclusively when you
+          explicitly initiate an action using the standard Android Share Sheet (<code>Share to</code> /
+          <code>Share from</code>) or system file picker.
+        </li>
+        <li>
+          <strong>Package Repositories:</strong> When you install packages inside the environment, the App connects
+          directly to official Debian package repositories (<code>deb.debian.org</code>) or Git repositories
+          configured by you.
+        </li>
+      </ul>
+
+      <h2 id="third-party-ai">3. Third-Party AI Agents &amp; APIs</h2>
+      <p>
+        VibeStudio provides optional integrations with third-party AI coding assistants (such as
+        <strong>Google Gemini</strong> and <strong>GitHub Copilot</strong>).
+      </p>
+      <ul>
+        <li>
+          <strong>User-Initiated Transmission:</strong> Code snippets, prompts, and context are transmitted over
+          encrypted connections (HTTPS) solely when you actively interact with an AI agent.
+        </li>
+        <li>
+          <strong>Direct Processing:</strong> Requests are sent directly from your device to the respective
+          third-party AI provider using your own credentials or API keys. We do not intercept, log, or store your API
+          keys or prompts on any intermediary servers.
+        </li>
+        <li>
+          <strong>Third-Party Policies:</strong> Data processed by these services is governed by their respective
+          privacy policies:
+          <ul>
+            <li>
+              Google Privacy Policy:
+              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener"
+                >https://policies.google.com/privacy</a
+              >
+            </li>
+            <li>
+              GitHub Privacy Statement:
+              <a
+                href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+                target="_blank"
+                rel="noopener"
+                >https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a
+              >
+            </li>
+          </ul>
+        </li>
+      </ul>
+
+      <h2 id="data-not-collected">4. Data We Do Not Collect</h2>
+      <ul>
+        <li>We do not use third-party advertising SDKs.</li>
+        <li>
+          We do not track your location, contacts, call logs, or device identifiers for marketing purposes.
+        </li>
+        <li>
+          Any API keys, Git credentials, or SSH keys you configure remain stored locally within the App's
+          encrypted/private sandbox on your device.
+        </li>
+      </ul>
+
+      <h2 id="security-deletion">5. Data Security &amp; Deletion</h2>
+      <p>
+        Because all project files, environment packages, and configuration data reside locally on your device, you
+        remain in full control of your data. You can permanently delete all App data at any time by clearing the
+        App's storage in Android system settings or by uninstalling VibeStudio.
+      </p>
+
+      <h2 id="children">6. Children's Privacy</h2>
+      <p>
+        VibeStudio is a developer tool not directed at children under the age of 13 (or the applicable age of digital
+        consent in your jurisdiction). We do not knowingly collect personal information from children.
+      </p>
+
+      <h2 id="changes">7. Changes to This Privacy Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time to reflect changes in the App's functionality or legal
+        requirements. Updates will be posted on this page with a revised "Last updated" date.
+      </p>
+
+      <h2 id="contact">8. Contact Us</h2>
+      <p>If you have any questions about this Privacy Policy or VibeStudio, please contact us at:</p>
+      <ul>
+        <li><strong>Developer / Entity:</strong> TCD SOFTWARE DMITRIJ RYSANOW (REGON: 364638210)</li>
+        <li><strong>Address:</strong> ul Marszałka Ferdynanda Focha 28/32 m 38, 42-217 Częstochowa, Poland</li>
+        <li><strong>Email:</strong> admin@dmitrijrysanow.pro</li>
+        <li><strong>Website:</strong> <a href={site.url}>{site.url}</a></li>
+      </ul>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .prose {
+    max-width: 760px;
+  }
+  .prose-head {
+    margin-bottom: 2.5rem;
+  }
+  .prose-head .badge {
+    margin-bottom: 1rem;
+  }
+  .prose h1 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+  }
+  .prose h2 {
+    font-size: 1.35rem;
+    margin-top: 2.5rem;
+    scroll-margin-top: 80px;
+  }
+  .prose p,
+  .prose li {
+    color: var(--text-muted);
+    font-size: 1.02rem;
+  }
+  .prose strong {
+    color: var(--text);
+  }
+  .prose ul {
+    padding-left: 1.25rem;
+    margin: 0 0 1em;
+  }
+  .prose li {
+    margin-bottom: 0.5rem;
+  }
+  .prose li ul {
+    margin-top: 0.5rem;
+  }
+  .prose a {
+    overflow-wrap: anywhere;
+  }
+</style>
