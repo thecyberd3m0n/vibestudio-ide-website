@@ -1,0 +1,282 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, repoUrl, withBase } from '../config';
+
+const effectiveDate = 'December 14, 2026';
+const lastUpdated = 'December 14, 2026';
+
+const legal = {
+  entity: 'TCD SOFTWARE DMITRIJ RYSANOW',
+  regon: '364638210',
+  address: 'ul Marszałka Ferdynanda Focha 28/32 m 38, 42-217 Częstochowa, Poland',
+  city: 'Częstochowa, Poland',
+  email: 'admin@dmitrijrysanow.pro',
+};
+---
+
+<Base
+  title="Terms of Service"
+  description="Terms of Service for VibeStudio IDE: GPLv3 open-source core, Google Play distribution, separately licensed Runtime Extensions, AI agent execution and user responsibility."
+>
+  <article class="section">
+    <div class="container prose">
+      <header class="prose-head">
+        <span class="badge badge-muted">Legal</span>
+        <h1>Terms of Service — VibeStudio IDE</h1>
+        <p class="muted"><strong>Effective date:</strong> {effectiveDate}</p>
+        <p class="muted"><strong>Last updated:</strong> {lastUpdated}</p>
+      </header>
+
+      <p>
+        These Terms of Service ("<strong>Terms</strong>") govern your access to and use of the
+        <strong>VibeStudio IDE</strong> base mobile application ("<strong>VibeStudio IDE</strong>" or the
+        "<strong>Application</strong>") and any associated online portals, update feeds, or relay services provided
+        by <strong>{legal.entity}</strong> (REGON: {legal.regon}) ("<strong>Developer</strong>,"
+        "<strong>we</strong>," "<strong>us</strong>," or "<strong>our</strong>"), located in
+        <strong>{legal.city}</strong>.
+      </p>
+      <p>
+        By downloading, installing, compiling, or using VibeStudio IDE, you agree to be bound by these Terms.
+      </p>
+
+      <h2 id="license">1. Open-Source License &amp; Precedence (GPLv3)</h2>
+      <ol>
+        <li>
+          <strong>GNU General Public License v3.0:</strong> The source code of VibeStudio IDE (excluding separate
+          Runtime Extensions and proprietary online services described in Sections 3 and 4) is licensed to you
+          under the
+          <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener"
+            >GNU General Public License, version 3 (GPLv3)</a
+          >.
+        </li>
+        <li>
+          <strong>Precedence of GPLv3:</strong> Nothing in these Terms restricts any right granted to you under
+          GPLv3 with respect to the VibeStudio IDE core source code or binaries, including your rights to inspect,
+          modify, compile, and redistribute the core Application under the terms of GPLv3. In the event of any
+          conflict between these Terms and GPLv3 regarding the VibeStudio IDE core software,
+          <strong>GPLv3 strictly prevails</strong>.
+        </li>
+        <li>
+          <strong>Permissive Interface SDK:</strong> The AIDL interface definitions and IPC data models
+          (<code>vibe-runtime-sdk</code>) exposed by VibeStudio IDE for connecting external Runtime Extensions are
+          licensed separately under the <strong>MIT License</strong>, permitting third-party developers to build
+          open-source or proprietary extensions without altering the licensing of the VibeStudio IDE core.
+        </li>
+        <li>
+          <strong>Source Code Availability:</strong> Corresponding source code for the version of VibeStudio IDE
+          distributed via Google Play is available at
+          <a href={repoUrl} target="_blank" rel="noopener"><code>{repoUrl}</code></a>.
+        </li>
+      </ol>
+
+      <h2 id="distribution">2. Google Play Distribution &amp; Fees</h2>
+      <ol>
+        <li>
+          <strong>Paid Distribution Channel:</strong> Official pre-compiled builds of VibeStudio IDE distributed by
+          us on the Google Play Store are offered for a one-time purchase fee (or such pricing as displayed on the
+          Google Play listing at the time of purchase).
+        </li>
+        <li>
+          <strong>Payment &amp; Refunds:</strong> All purchases made through Google Play are processed by Google LLC
+          and are subject to Google Play’s Terms of Service and Refund Policy.
+        </li>
+        <li>
+          <strong>No Warranty on Third-Party Builds:</strong> Because VibeStudio IDE is open source under GPLv3,
+          third parties may compile and distribute unofficial builds ("<strong>Unofficial Instances</strong>"). We
+          do not support or guarantee the security, integrity, or compatibility of Unofficial Instances.
+        </li>
+      </ol>
+
+      <h2 id="runtime-extensions">3. Separation of Paid Runtime Extensions</h2>
+      <ol>
+        <li>
+          <strong>Independent Software:</strong> VibeStudio IDE acts as an extensible client and AI agent
+          orchestrator. Specialized execution environments—including, without limitation, the
+          <strong>Windows Runtime</strong>, <strong>Linux X11 Runtime</strong>, <strong>Android Runtime</strong>,
+          and <strong>Container Runtime</strong> ("<strong>Proprietary Runtime Extensions</strong>")—are separate,
+          independent programs that communicate with VibeStudio IDE exclusively across Android Inter-Process
+          Communication (AIDL/Binder) boundaries.
+        </li>
+        <li>
+          <strong>Separate Licensing:</strong> Proprietary Runtime Extensions are <strong>not</strong> licensed
+          under GPLv3. Purchasing or installing VibeStudio IDE does not grant you a license to any Proprietary
+          Runtime Extension. Each Proprietary Runtime Extension requires a separate purchase and is governed by its
+          own End User License Agreement (EULA) and, where applicable, Audit-Only Non-Disclosure Agreement (NDA).
+        </li>
+      </ol>
+
+      <h2 id="ecosystem">4. Ecosystem Access &amp; Service Boundaries</h2>
+      <ol>
+        <li>
+          <strong>No Guaranteed Ecosystem Access for Unofficial Instances:</strong> While you may build or run
+          Unofficial Instances of VibeStudio IDE under GPLv3, we reserve the right to restrict access to our
+          proprietary online infrastructure, license verification servers, update channels, and official
+          Proprietary Runtime Extensions solely to cryptographically verified builds of VibeStudio IDE distributed
+          through authorized channels.
+        </li>
+        <li>
+          <strong>Prohibited Network Interference:</strong> You agree not to:
+          <ul>
+            <li>
+              Spoof package signatures, Play Integrity tokens, or cryptographic handshakes to impersonate an
+              official build of VibeStudio IDE when connecting to our servers or Proprietary Runtime Extensions;
+            </li>
+            <li>
+              Scrape, overload, reverse-engineer, or disrupt our backend APIs, license verification endpoints, or
+              relay infrastructure;
+            </li>
+            <li>Use VibeStudio IDE to violate applicable laws or third-party intellectual property rights.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h2 id="ai-agents">5. AI Agent Execution, Local Environments &amp; User Responsibility</h2>
+      <ol>
+        <li>
+          <strong>Autonomous Actions:</strong> VibeStudio IDE enables AI agents (via Model Context Protocol tools
+          and connected Runtime Extensions) to execute shell commands, manipulate files, interact with legacy
+          desktop interfaces (such as Win32/WinForms applications), manage containers, and communicate with
+          external hardware or embedded devices.
+        </li>
+        <li>
+          <strong>Bring-Your-Own AI Keys &amp; Local Models:</strong> If you connect third-party Large Language
+          Model (LLM) APIs or local inference backends, you are solely responsible for compliance with those
+          providers' terms, API usage costs, and data privacy practices.
+        </li>
+        <li>
+          <strong>Session State &amp; Backups:</strong> VibeStudio IDE stores agent conversation histories, MCP
+          tool states, and session snapshots locally on your device. You are responsible for maintaining backups of
+          critical project files, databases, and credentials stored within your device or local workspaces.
+        </li>
+        <li>
+          <strong>Assumption of Risk:</strong> You acknowledge that automated agent actions—including file
+          deletion, firmware flashing, container execution, or UI automation—can cause data loss or unintended
+          system behavior if misconfigured. You agree to review destructive actions and maintain appropriate
+          safeguards.
+        </li>
+      </ol>
+
+      <h2 id="warranties">6. Disclaimer of Warranties</h2>
+      <p>To the maximum extent permitted by applicable law and consistent with Sections 15 and 16 of GPLv3:</p>
+      <ul>
+        <li>
+          <strong>VibeStudio IDE is provided "AS IS" and "AS AVAILABLE," without warranty of any kind</strong>,
+          express or implied, including implied warranties of merchantability, fitness for a particular purpose,
+          and non-infringement.
+        </li>
+        <li>
+          We do not warrant that VibeStudio IDE will operate uninterrupted on every Android device or OEM firmware,
+          or that third-party software, legacy Windows binaries, or community Runtime Extensions executed through
+          the Application will function error-free.
+        </li>
+      </ul>
+
+      <h2 id="liability">7. Limitation of Liability</h2>
+      <p>To the maximum extent permitted by applicable law and Section 16 of GPLv3:</p>
+      <ul>
+        <li>
+          In no event shall the Developer be liable for any indirect, incidental, special, consequential, or
+          punitive damages, including loss of data, loss of profits, corrupted local databases, or hardware damage
+          resulting from agent-executed commands or third-party extensions.
+        </li>
+        <li>
+          Nothing in these Terms excludes or limits liability where such exclusion or limitation is prohibited by
+          mandatory provisions of applicable law (including mandatory consumer protection laws in the European
+          Union / Republic of Poland, or liability for intent or gross negligence).
+        </li>
+      </ul>
+
+      <h2 id="changes">8. Updates &amp; Modifications to Terms</h2>
+      <p>
+        We may update VibeStudio IDE and revise these Terms from time to time to reflect architectural changes, new
+        APIs, or legal requirements. Updated Terms will be published within the Application repository and store
+        listing with a revised "Effective date." Continued use of our online services or official updates after
+        changes take effect constitutes acceptance of the revised Terms (without affecting your existing GPLv3
+        rights to previously received code).
+      </p>
+
+      <h2 id="governing-law">9. Governing Law &amp; Contact</h2>
+      <ol>
+        <li>
+          <strong>Governing Law:</strong> These Terms are governed by the laws of the
+          <strong>Republic of Poland</strong>, without prejudice to any mandatory statutory consumer protections
+          applicable in your country of residence within the European Economic Area.
+        </li>
+        <li>
+          <strong>Contact:</strong> For legal inquiries, licensing questions, or source code requests, contact us
+          at:
+          <ul>
+            <li><strong>Developer / Entity:</strong> {legal.entity} (REGON: {legal.regon})</li>
+            <li><strong>Address:</strong> {legal.address}</li>
+            <li><strong>Email:</strong> <a href={`mailto:${legal.email}`}>{legal.email}</a></li>
+            <li><strong>Website:</strong> <a href={site.url}>{site.url}</a></li>
+          </ul>
+        </li>
+      </ol>
+
+      <p>
+        See also our <a href={withBase('/privacy')}>Privacy Policy</a> for details on how VibeStudio IDE handles
+        your data.
+      </p>
+
+      <p class="note">
+        <em>
+          Note: Because open-core licensing sits at the intersection of GPLv3 obligations, Google Play distribution
+          policies, and EU/Polish consumer rules, consider having a local IT/IP attorney review the final entity
+          details and governing-law clauses before publishing.
+        </em>
+      </p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .prose {
+    max-width: 760px;
+  }
+  .prose-head {
+    margin-bottom: 2.5rem;
+  }
+  .prose-head .badge {
+    margin-bottom: 1rem;
+  }
+  .prose-head p {
+    margin: 0.25rem 0;
+  }
+  .prose h1 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+  }
+  .prose h2 {
+    font-size: 1.35rem;
+    margin-top: 2.5rem;
+    scroll-margin-top: 80px;
+  }
+  .prose p,
+  .prose li {
+    color: var(--text-muted);
+    font-size: 1.02rem;
+  }
+  .prose strong {
+    color: var(--text);
+  }
+  .prose ul,
+  .prose ol {
+    padding-left: 1.25rem;
+    margin: 0 0 1em;
+  }
+  .prose li {
+    margin-bottom: 0.5rem;
+  }
+  .prose li ul {
+    margin-top: 0.5rem;
+  }
+  .prose a {
+    overflow-wrap: anywhere;
+  }
+  .note {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.95rem;
+  }
+</style>
