@@ -1,5 +1,5 @@
 ---
-import { site, repoUrl, withBase } from '../config';
+import { playStoreUrl, site, repoUrl, withBase } from '../config';
 import type { Release } from '../lib/releases';
 
 interface Props {
@@ -28,7 +28,7 @@ const apk = latest?.assets[0];
           </svg>
           Download APK
         </a>
-        <a href={withBase('/downloads')} class="btn btn-secondary">Soon on Google Play</a>
+        <a href={playStoreUrl} class="btn btn-secondary" target="_blank" rel="noopener">Get it on Google Play</a>
         <a href={repoUrl} class="btn btn-ghost" target="_blank" rel="noopener">View on GitHub</a>
       </div>
       <p class="meta muted">

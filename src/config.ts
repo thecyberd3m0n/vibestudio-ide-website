@@ -24,6 +24,7 @@ export const repoUrl = `https://github.com/${site.github.owner}/${site.github.re
 export const releasesUrl = `${repoUrl}/releases`;
 export const issuesUrl = `${repoUrl}/issues`;
 export const fdroidUrl = `https://f-droid.org/packages/${site.packageId}/`;
+export const playStoreUrl = `https://play.google.com/store/apps/details?id=${site.packageId}`;
 
 /** Base path the site is served from, without trailing slash ('' at the root). */
 export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
