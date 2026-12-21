@@ -6,7 +6,6 @@ interface Props {
   latest: Release | null;
 }
 const { latest } = Astro.props;
-const apk = latest?.assets[0];
 ---
 
 <section class="hero">
@@ -22,14 +21,8 @@ const apk = latest?.assets[0];
         browser with MCP tooling — running entirely on-device. Think <em>VS Code, but mobile</em>.
       </p>
       <div class="cta">
-        <a href={apk ? apk.url : withBase('/downloads')} class="btn btn-primary" data-release="apk-url">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
-          </svg>
-          Download APK
-        </a>
-        <a href={playStoreUrl} class="btn btn-secondary" target="_blank" rel="noopener">Get it on Google Play</a>
-        <a href={repoUrl} class="btn btn-ghost" target="_blank" rel="noopener">View on GitHub</a>
+        <a href={playStoreUrl} class="btn btn-primary" target="_blank" rel="noopener">Get in Google Play</a>
+        <a href={repoUrl} class="btn btn-secondary" target="_blank" rel="noopener">View on GitHub</a>
       </div>
       <p class="meta muted">
         Requires {site.minAndroid} · {site.arch} · Free &amp; open source
