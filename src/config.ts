@@ -13,7 +13,7 @@ export const site = {
     owner: 'thecyberd3m0n',
     repo: 'VibeStudioIDE',
   },
-  packageId: 'com.vibestudio.app',
+  packageId: 'com.vibestudioide.app',
   /** Set to true once the app is published on F-Droid. */
   fdroidPublished: false,
   minAndroid: 'Android 8.0 (API 26)',
