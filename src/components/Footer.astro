@@ -1,5 +1,5 @@
 ---
-import { site, repoUrl, releasesUrl, issuesUrl, fdroidUrl, withBase } from '../config';
+import { site, repoUrl, releasesUrl, issuesUrl, playStoreUrl, withBase } from '../config';
 const year = new Date().getFullYear();
 ---
 
@@ -15,7 +15,7 @@ const year = new Date().getFullYear();
     <nav aria-label="Footer">
       <a href={repoUrl} target="_blank" rel="noopener">Source code</a>
       <a href={releasesUrl} target="_blank" rel="noopener">GitHub releases</a>
-      <a href={fdroidUrl} target="_blank" rel="noopener">F-Droid</a>
+      <a href={playStoreUrl} target="_blank" rel="noopener">Google Play</a>
       <a href={issuesUrl} target="_blank" rel="noopener">Report an issue</a>
       <a href={withBase('/privacy')}>Privacy policy</a>
       <a href={withBase('/terms')}>Terms of service</a>

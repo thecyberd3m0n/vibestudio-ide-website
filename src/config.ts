@@ -14,8 +14,6 @@ export const site = {
     repo: 'VibeStudioIDE',
   },
   packageId: 'com.vibestudioide.app',
-  /** Set to true once the app is published on F-Droid. */
-  fdroidPublished: false,
   minAndroid: 'Android 8.0 (API 26)',
   arch: 'aarch64 (arm64-v8a)',
 } as const;
@@ -23,7 +21,6 @@ export const site = {
 export const repoUrl = `https://github.com/${site.github.owner}/${site.github.repo}`;
 export const releasesUrl = `${repoUrl}/releases`;
 export const issuesUrl = `${repoUrl}/issues`;
-export const fdroidUrl = `https://f-droid.org/packages/${site.packageId}/`;
 export const playStoreUrl = `https://play.google.com/store/apps/details?id=${site.packageId}`;
 
 /** Base path the site is served from, without trailing slash ('' at the root). */
